@@ -1,0 +1,26 @@
+{
+  "name": "fitzone-mern",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20",
+    "npm": ">=10"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names API,WEB --prefix-colors yellow,cyan \"npm run server\" \"npm run client\"",
+    "client": "npm run dev --workspace=@fitzone/client -- --host 0.0.0.0",
+    "server": "npm run dev --workspace=@fitzone/server",
+    "build": "npm run build --workspace=@fitzone/client",
+    "test": "npm run test --workspace=@fitzone/server",
+    "start": "npm run start --workspace=@fitzone/server",
+    "admin:create": "npm run admin:create --workspace=@fitzone/server",
+    "plans:seed": "npm run plans:seed --workspace=@fitzone/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
